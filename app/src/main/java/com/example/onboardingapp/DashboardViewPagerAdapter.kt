@@ -1,43 +1,28 @@
-package com.example.onboardingapp;
+package com.example.onboardingapp
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.lifecycle.Lifecycle;
-import androidx.viewpager.widget.PagerAdapter;
-import androidx.viewpager2.adapter.FragmentStateAdapter;
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.Lifecycle
+import androidx.viewpager2.adapter.FragmentStateAdapter
 
-import java.util.ArrayList;
+class DashboardViewPagerAdapter(fragmentManager: FragmentManager, lifecycle: Lifecycle) :
+    FragmentStateAdapter(fragmentManager, lifecycle) {
 
-public class DashboardViewPagerAdapter extends FragmentStateAdapter {
-
-
-
-
-    public DashboardViewPagerAdapter(@NonNull FragmentManager fragmentManager, @NonNull Lifecycle lifecycle){
-        super(fragmentManager, lifecycle);
-
-    }
-
-    @NonNull
-    @Override
-    public Fragment createFragment(int position) {
-        if(position == 1){
-            return new Revenue();
+    override fun createFragment(position: Int): Fragment {
+        if (position == 1) {
+            return Revenue()
         }
-        if (position == 2){
-            return new Penalties();
+        if (position == 2) {
+            return Penalties()
         }
-
-        return new Volume();
+        return Volume()
     }
 
-    @Override
-    public int getItemCount() {
-        return 5;
+    override fun getItemCount(): Int {
+        return 5
     }
 
-    public void AddFragment(Fragment fragment){
-
+    fun addFragment(fragment: Fragment) {
+        // Optional implementation if needed
     }
 }

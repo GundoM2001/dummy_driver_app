@@ -1,73 +1,59 @@
-package com.example.onboardingapp;
+package com.example.onboardingapp
 
-import android.content.Context;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.viewpager.widget.PagerAdapter
 
-import androidx.annotation.NonNull;
-import androidx.viewpager.widget.PagerAdapter;
+class OnboardingViewPagerAdapter(private val context: Context) : PagerAdapter() {
 
-public class OnboardingViewPagerAdapter extends PagerAdapter {
+    private val onboardImages = intArrayOf(
+        R.drawable.plane,
+        R.drawable.boxes,
+        R.drawable.envelope
+    )
 
-    Context context;
+    private val onBoardTitles = intArrayOf(
+        R.string.heading_one,
+        R.string.heading_two,
+        R.string.heading_three
+    )
 
-    int onboardImages[]={
-            R.drawable.plane,
-            R.drawable.boxes,
-            R.drawable.envelope
-    };
+    private val onBoardDesc = intArrayOf(
+        R.string.desc_one,
+        R.string.desc_two,
+        R.string.desc_three
+    )
 
-    int onBoardTitles[]={
-           R.string.heading_one,
-            R.string.heading_two,
-            R.string.heading_three
-    };
-
-    int onBoardDesc[]= {
-            R.string.desc_one,
-            R.string.desc_two,
-            R.string.desc_three
-    };
-
-    public OnboardingViewPagerAdapter(Context context) {
-        this.context = context;
+    override fun getCount(): Int {
+        return onBoardTitles.size
     }
 
-    @Override
-    public int getCount() {
-        return onBoardTitles.length;
+    override fun isViewFromObject(view: View, `object`: Any): Boolean {
+        return view === `object` as LinearLayout
     }
 
-    @Override
-    public boolean isViewFromObject(@NonNull View view, @NonNull Object object) {
-        return view == (LinearLayout) object;
+    override fun instantiateItem(container: ViewGroup, position: Int): Any {
+        val layoutInflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+        val view = layoutInflater.inflate(R.layout.slider_layout, container, false)
+
+        val sliderImage = view.findViewById<ImageView>(R.id.title_image)
+        val sliderHeading = view.findViewById<TextView>(R.id.slider_title)
+        val sliderDesc = view.findViewById<TextView>(R.id.slider_desc)
+
+        sliderImage.setImageResource(onboardImages[position])
+        sliderHeading.setText(onBoardTitles[position])
+        sliderDesc.setText(onBoardDesc[position])
+
+        container.addView(view)
+        return view
     }
 
-    @NonNull
-    @Override
-    public Object instantiateItem(@NonNull ViewGroup container, int position) {
-        LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        View view = layoutInflater.inflate(R.layout.slider_layout,container,false);
-
-        ImageView sliderImage = (ImageView) view.findViewById(R.id.title_image);
-        TextView sliderHeading = (TextView) view.findViewById(R.id.slider_title);
-        TextView sliderDesc = (TextView) view.findViewById(R.id.slider_desc);
-
-        sliderImage.setImageResource(onboardImages[position]);
-        sliderHeading.setText(onBoardTitles[position]);
-        sliderDesc.setText(onBoardDesc[position]);
-
-        container.addView(view);
-
-        return view;
-    }
-
-    @Override
-    public void destroyItem(@NonNull ViewGroup container, int position, @NonNull Object object) {
-        container.removeView((LinearLayout)object);
+    override fun destroyItem(container: ViewGroup, position: Int, `object`: Any) {
+        container.removeView(`object` as LinearLayout)
     }
 }

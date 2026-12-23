@@ -1,43 +1,34 @@
-package com.example.onboardingapp;
+package com.example.onboardingapp
 
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
-import android.widget.Toast;
+class VerifyEmail : AppCompatActivity() {
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+    private lateinit var verifyBtn: Button
+    private lateinit var auth: FirebaseAuth
+    private var user: FirebaseUser? = null
 
-public class VerifyEmail extends AppCompatActivity {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_verify_email)
 
-    Button verifyBtn;
-    FirebaseAuth auth;
-    FirebaseUser user;
+        verifyBtn = findViewById(R.id.verification_btn)
+        auth = FirebaseAuth.getInstance()
+        user = auth.currentUser
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_verify_email);
-
-        verifyBtn = findViewById(R.id.verification_btn);
-        auth = FirebaseAuth.getInstance();
-        user = auth.getCurrentUser();
-
-        verifyBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(user.isEmailVerified()){
-                    Toast.makeText(getApplicationContext(), "Email Verification successful",Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(VerifyEmail.this, Dashboard.class));
-                }
-                else{
-                    Toast.makeText(getApplicationContext(), "Email is still unverified",Toast.LENGTH_SHORT).show();
-
-                }
+        verifyBtn.setOnClickListener {
+            if (user?.isEmailVerified == true) {
+                Toast.makeText(applicationContext, "Email Verification successful", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, Dashboard::class.java))
+            } else {
+                Toast.makeText(applicationContext, "Email is still unverified", Toast.LENGTH_SHORT).show()
             }
-        });
+        }
     }
 }
