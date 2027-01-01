@@ -1,6 +1,5 @@
 package com.example.onboardingapp
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,7 +16,7 @@ class Dashboard : ComponentActivity() {
             MaterialTheme {
                 DashboardScreen(
                     onProfileClick = {
-                        startActivity(Intent(this@Dashboard, Profile::class.java))
+                        finish()
                     }
                 )
             }
