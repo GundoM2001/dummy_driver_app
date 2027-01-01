@@ -1,10 +1,14 @@
 package com.example.onboardingapp
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.google.firebase.FirebaseApp
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -19,9 +23,17 @@ import java.io.IOException
 @Config(sdk = [33], qualifiers = "w360dp-h800dp-xxhdpi")
 class DashboardBaselineTest {
 
+    @Before
+    fun setUp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            FirebaseApp.initializeApp(context)
+        }
+    }
+
     @Test
     fun captureDashboardActivity() {
-        ActivityScenario.launch(Dashboard::class.java).use { scenario ->
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             ShadowLooper.idleMainLooper()
             scenario.onActivity { activity ->
                 val root = activity.window.decorView.rootView
